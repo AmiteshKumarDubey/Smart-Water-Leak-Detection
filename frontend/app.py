@@ -11,21 +11,22 @@ import numpy as np
 from datetime import datetime
 from groq import Groq
 from dotenv import load_dotenv
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+MODEL_DIR = os.path.join(BASE_DIR, "..", "ml_model")
 
 # Load Models
 models = {
-    "Random Forest": joblib.load("random_forest_model.pkl"),
-    "Decision Tree": joblib.load("decision_tree_model.pkl"),
-    "Logistic Regression": joblib.load("logistic_regression_model.pkl"),
-    "SVM": joblib.load("svm_model.pkl")
+    "Random Forest": joblib.load(os.path.join(MODEL_DIR, "random_forest_model.pkl")),
+    "Decision Tree": joblib.load(os.path.join(MODEL_DIR, "decision_tree_model.pkl")),
+    "Logistic Regression": joblib.load(os.path.join(MODEL_DIR, "logistic_regression_model.pkl")),
+    "SVM": joblib.load(os.path.join(MODEL_DIR, "svm_model.pkl"))
 }
-
 load_dotenv()
-
 groq_api_key = os.getenv("GROQ_API_KEY")
-AI_MODEL = os.getenv("AI_MODEL")
+client = Groq(api_key=groq_api_key)
 
 # Initialize Groq client
+groq_api_key = "gsk_abc123xyz"
 client = Groq(api_key=groq_api_key)
 
 # Page Config
@@ -171,7 +172,7 @@ elif menu == "What-if Analysis":
 elif menu == "Zone Map & Geo Analysis":
     st.subheader("Leakage Risk Map & Zone Analysis")
     try:
-        df = pd.read_csv("location_aware_gis_leakage_dataset.csv")
+        df = pd.read_csv("../data/location_aware_gis_leakage_dataset.csv")
     except:
         st.warning("⚠ Could not load full dataset. Using sample instead.")
         df = pd.DataFrame(
